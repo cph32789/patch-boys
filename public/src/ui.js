@@ -25,7 +25,7 @@
     el('finale').hidden = !winner;
     el('final-result').textContent = winner === 'you'
       ? "You won best of 3! You're an official Patch Boy!"
-      : 'Opponent won best of 3!';
+      : 'Your Opponent won best of 3... Play again to see if you can become a Patch Boy!';
     el('continue').textContent = winner ? 'Play again' : round.result === 'tie' ? 'Go again' : 'Next round';
     el('result-body').hidden = false;
     el('continue').focus();

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { CHOICES, playRound, newMatch, applyRound, matchWinner } = require('../src/rules.js');
+const { CHOICES, playRound, newMatch, applyRound, matchWinner } = require('../public/src/rules.js');
 
 test('each choice beats exactly one and loses to one', () => {
   const beats = { mud: 'tape', tape: 'sponge', sponge: 'mud' };

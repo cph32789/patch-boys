@@ -5,11 +5,15 @@
   const el = (id) => document.getElementById(id);
 
   // mode: 'match' (best of 3), 'picking' (choosing a secret throw) or 'challenged'.
-  const friendPick = decodeChallenge(new URLSearchParams(location.search).get('c'));
+  const code = new URLSearchParams(location.search).get('c');
+  const friendPick = decodeChallenge(code);
+  let brokenLink = code !== null && !friendPick;
   let mode = friendPick ? 'challenged' : 'match';
   let match = newMatch();
   let busy = false;
   let link = '';
+  // Taps before this time are ignored: a double tap on the last button lands on a tool.
+  let readyAt = 0;
 
   function showScore() {
     el('score').hidden = mode !== 'match';
@@ -26,6 +30,7 @@
       picking: "Your friend won't see this until they've thrown.",
       challenged: 'A friend threw something at your wall. One throw decides it.',
     }[mode];
+    if (brokenLink) el('intro').textContent = "That challenge link didn't work, so ask your friend to send it again. Here's a normal match.";
     el('prompt').textContent = mode === 'picking' ? 'Pick your secret tool' : 'Pick your tool';
     el('challenge').hidden = mode !== 'match';
     el('cancel').hidden = mode === 'match';
@@ -35,6 +40,7 @@
   }
 
   function startMatch() {
+    readyAt = performance.now() + 350;
     mode = 'match';
     match = newMatch();
     // Drop the challenge code so a reload starts a normal game.
@@ -43,8 +49,11 @@
   }
 
   function startChallenge() {
+    readyAt = performance.now() + 350;
+    brokenLink = false;
     mode = 'picking';
     match = newMatch();
+    history.replaceState(null, '', location.pathname);
     showChoose();
   }
 
@@ -67,7 +76,8 @@
       el('share-status').textContent = 'Copy this link and send it:';
       el('share-link').value = link;
       el('share-link').hidden = false;
-      el('share-link').select();
+      el('share-link').focus();
+      el('share-link').setSelectionRange(0, link.length);
     }
   }
 
@@ -82,7 +92,8 @@
   }
 
   async function play(you) {
-    if (busy) return;
+    if (busy || performance.now() < readyAt) return;
+    brokenLink = false;
     window.PatchSound.unlock();
     if (mode === 'picking') return lockIn(you);
 
@@ -100,10 +111,16 @@
     // The score and reason wait for the animation, so they don't give it away.
     const wall = window.PatchWall;
     el('flat').hidden = Boolean(wall);
+    if (!wall) el('stage').hidden = true;
     if (wall) {
       el('stage').scrollIntoView({ block: 'nearest' });
       el('picks').textContent = `You: ${you} · Opponent: ${opponent}`;
       await wall.run({ you, opponent, result: round.result });
+      // If the phone dropped 3D mid-throw, show the picks with the flat icons.
+      if (!window.PatchWall) {
+        el('flat').hidden = false;
+        await window.PatchReveal.run({ you, opponent, result: round.result });
+      }
     } else {
       await window.PatchReveal.run({ you, opponent, result: round.result });
     }
@@ -146,7 +163,10 @@
 
   function next() {
     if (mode === 'challenged' || matchWinner(match)) startMatch();
-    else showChoose();
+    else {
+      readyAt = performance.now() + 350;
+      showChoose();
+    }
   }
 
   function showMute() {
@@ -188,6 +208,11 @@
       picture.alt = '';
       button.querySelector('svg').replaceWith(picture);
     });
+  });
+
+  // The wall's space is held while 3D loads; give it up if 3D never arrives.
+  window.addEventListener('load', () => {
+    if (!window.PatchWall) el('stage').hidden = true;
   });
 
   showMute();

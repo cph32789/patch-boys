@@ -8,7 +8,8 @@
     const Ctx = window.AudioContext || window.webkitAudioContext;
     if (!Ctx) return null;
     ctx = ctx || new Ctx();
-    if (ctx.state === 'suspended') ctx.resume();
+    // iOS also reports 'interrupted' after a call or a switch to another app.
+    if (ctx.state !== 'running') Promise.resolve(ctx.resume()).catch(() => {});
     return ctx;
   }
 

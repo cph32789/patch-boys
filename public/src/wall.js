@@ -280,6 +280,7 @@ function makeIcons() {
     view.position.set(0, name === 'mud' ? -0.05 : 0, name === 'tape' ? 3.3 : 2.8);
     renderer.render(studio, view);
     icons[name] = renderer.domElement.toDataURL('image/png');
+    remove(tool);
   }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   return icons;
@@ -377,7 +378,8 @@ let shake = 0;
 
 // Calls step(progress) each frame from 0 to 1.
 function tween(ms, step) {
-  if (reducedMotion()) {
+  // With 3D lost, no more frames are drawn, so finish at once.
+  if (reducedMotion() || !window.PatchWall) {
     step(1);
     return Promise.resolve();
   }
@@ -422,7 +424,19 @@ async function throwTool(name, fromX, fromY, toX, toY) {
   return tool;
 }
 
-const remove = (object) => object.removeFromParent();
+// Takes something off the wall and frees its graphics memory.
+function remove(object) {
+  object.removeFromParent();
+  object.traverse(({ geometry, material }) => {
+    geometry?.dispose();
+    for (const m of [material].flat()) {
+      if (!m || m === mudMaterial) continue;
+      m.map?.dispose();
+      m.normalMap?.dispose();
+      m.dispose();
+    }
+  });
+}
 
 async function fall(tool) {
   const { x, y } = tool.position;
@@ -523,7 +537,7 @@ async function run({ you, opponent, result }) {
   // The losing pick lands first, then the winning one deals with it.
   const losing = await throwTool(loser, ...from[first], 0, y);
   const mark = await LAND[loser](losing, 0, y, 0.03);
-  await wait(reducedMotion() ? 0 : 450);
+  await wait(reducedMotion() ? 700 : 450);
   sound('whoosh');
   const winning = await throwTool(winner, ...from[second], 0, y);
   if (winner === 'sponge') await wipe(winning, mark, 0, y);
@@ -639,6 +653,7 @@ renderer.domElement.addEventListener('webglcontextlost', () => {
   // Fall back to the flat icons for the rest of the visit.
   stage.hidden = true;
   window.PatchWall = null;
+  renderer.setAnimationLoop(null);
   for (const t of tweens) t.done();
   tweens.clear();
 });

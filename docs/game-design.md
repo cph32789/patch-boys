@@ -19,7 +19,8 @@ Same pick: "You both picked mud. Go again!" (tape, sponge likewise). The round d
 
 ## Match
 Best of 3: the first to two round wins takes the match.
-Each round shows both picks, who won, why, and the running score, then waits for "Next round".
+After a pick, the three tools tumble together, then the two picks face off; the winner grows and the loser fades.
+Then each round shows who won, why, and the running score, then waits for "Next round".
 The match ends with the result, a thank-you from The Patch Boys and "Play again".
 
 ## Approaches

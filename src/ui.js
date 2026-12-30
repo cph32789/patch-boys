@@ -1,0 +1,44 @@
+// Shows the game on the page. All rules come from rules.js.
+(function () {
+  const { CHOICES, playRound, newMatch, applyRound, matchWinner } = window.PatchRules;
+  const el = (id) => document.getElementById(id);
+  let match = newMatch();
+
+  function showScore() {
+    el('score').textContent = `You ${match.you} · Opponent ${match.opponent}`;
+  }
+
+  async function play(you) {
+    const opponent = CHOICES[Math.floor(Math.random() * CHOICES.length)];
+    const round = playRound(you, opponent);
+    match = applyRound(match, round);
+    const winner = matchWinner(match);
+
+    el('result-body').hidden = true;
+    el('choose').hidden = true;
+    el('outcome').hidden = false;
+    // The score and reason wait for the animation, so they don't give it away.
+    await window.PatchReveal.run({ you, opponent, result: round.result });
+
+    showScore();
+    el('message').textContent = round.message;
+    el('finale').hidden = !winner;
+    el('final-result').textContent = winner === 'you' ? 'You won the match!' : 'Opponent won the match.';
+    el('continue').textContent = winner ? 'Play again' : round.result === 'tie' ? 'Go again' : 'Next round';
+    el('result-body').hidden = false;
+    el('continue').focus();
+  }
+
+  function next() {
+    if (matchWinner(match)) match = newMatch();
+    showScore();
+    el('outcome').hidden = true;
+    el('choose').hidden = false;
+  }
+
+  document.querySelectorAll('[data-choice]').forEach((button) => {
+    button.addEventListener('click', () => play(button.dataset.choice));
+  });
+  el('continue').addEventListener('click', next);
+  showScore();
+})();

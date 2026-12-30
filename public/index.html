@@ -3,7 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0833">
   <title>Mud, Tape, Sponge | The Patch Boys</title>
+  <meta property="og:title" content="Mud, Tape, Sponge. Can you beat my throw?">
+  <meta property="og:description" content="A quick wall-smashing showdown from The Patch Boys.">
+  <meta property="og:image" content="https://cph32789.github.io/patch-boys/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -15,14 +20,16 @@
   <main>
     <header>
       <img class="brand" src="assets/logo.png" alt="The Patch Boys" width="482" height="223">
-      <h1>Mud, Tape, Sponge</h1>
-      <p>Best of 3. First to win two rounds takes the match.</p>
+      <h1>Mud, Tape, <span>Sponge</span></h1>
+      <button type="button" class="mute" id="mute"></button>
     </header>
 
+    <p class="intro" id="intro"></p>
+    <div class="stage" id="stage" role="img" aria-label="A drywall wall with a hole in it" hidden></div>
     <p class="score" id="score" aria-live="polite"></p>
 
     <section id="choose">
-      <h2>Pick your tool</h2>
+      <h2 id="prompt"></h2>
       <div class="choices">
         <button type="button" data-choice="mud">
           <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg>
@@ -37,23 +44,39 @@
           Sponge
         </button>
       </div>
+      <p class="hint">Mud beats tape. Tape beats sponge. Sponge beats mud.</p>
+      <button type="button" class="secondary" id="challenge">Challenge a friend</button>
+      <button type="button" class="link" id="cancel" hidden>Back to the game</button>
+    </section>
+
+    <section id="send" hidden>
+      <h2>Your throw is locked in</h2>
+      <p>Send the link. Your friend has to beat your pick without seeing it.</p>
+      <button type="button" class="primary" id="share">Send challenge</button>
+      <p class="status" id="share-status" aria-live="polite"></p>
+      <input class="share-link" id="share-link" aria-label="Challenge link" readonly hidden>
+      <button type="button" class="link" id="send-back">Back to the game</button>
     </section>
 
     <section id="outcome" hidden>
-      <div class="shuffle" id="shuffle" aria-hidden="true">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-tape"/></svg>
-        <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-sponge"/></svg>
+      <div id="flat">
+        <div class="shuffle" id="shuffle" aria-hidden="true">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-tape"/></svg>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-sponge"/></svg>
+        </div>
+        <div class="faceoff" id="faceoff" hidden>
+          <figure id="you-side"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg><figcaption></figcaption></figure>
+          <span>vs</span>
+          <figure id="opponent-side"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg><figcaption></figcaption></figure>
+        </div>
       </div>
-      <div class="faceoff" id="faceoff" hidden>
-        <figure id="you-side"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg><figcaption></figcaption></figure>
-        <span>vs</span>
-        <figure id="opponent-side"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-mud"/></svg><figcaption></figcaption></figure>
-      </div>
+      <p class="picks" id="picks"></p>
       <div id="result" aria-live="assertive">
         <div id="result-body" hidden>
           <p class="message" id="message"></p>
           <button type="button" class="primary" id="continue"></button>
+          <button type="button" class="secondary" id="challenge-back" hidden></button>
         </div>
       </div>
     </section>
@@ -62,11 +85,15 @@
     <div class="finale-body">
       <h2 id="final-result"></h2>
       <button type="button" class="primary" id="play-again">Play again</button>
+      <button type="button" class="secondary" id="finale-challenge">Challenge a friend</button>
       <img class="brand" src="assets/logo.png" alt="The Patch Boys" width="482" height="223">
     </div>
   </dialog>
   <script src="src/rules.js"></script>
+  <script src="src/challenge.js"></script>
+  <script src="src/sound.js"></script>
   <script src="src/reveal.js"></script>
   <script src="src/ui.js"></script>
+  <script type="module" src="src/wall.js"></script>
 </body>
 </html>

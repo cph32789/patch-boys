@@ -1,31 +1,48 @@
-/* Colors and font name taken from thepatchboys.com/greater-austin. */
-:root { --ink: #323232; --paper: #fff; --blue: #10069f; --orange: #ff6600; }
+/* Brand colors and font name taken from thepatchboys.com/greater-austin. */
+:root { --ink: #323232; --paper: #fff; --blue: #10069f; --orange: #ff6600; --night: #0b0833; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.4 "Red Hat Display", system-ui, sans-serif; }
-main { max-width: 26rem; margin: 0 auto; padding: 1.5rem 1rem; text-align: center; }
-h1 { margin: 0.25rem 0; color: var(--blue); }
-h2 { font-size: 1.15rem; color: var(--blue); }
-.brand { display: block; width: 11rem; height: auto; margin: 0 auto 0.5rem; }
-.score { font-weight: 700; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0, #2a1f9e, var(--night) 65%) var(--night); color: #fff; font: 1.05rem/1.4 "Red Hat Display", system-ui, sans-serif; }
+main { max-width: 28rem; margin: 0 auto; padding: 0.6rem 0.8rem 1.2rem; text-align: center; }
+
+header { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+header .brand { width: 5.6rem; height: auto; padding: 0.2rem 0.35rem; border-radius: 0.6rem; background: var(--paper); }
+h1 { margin: 0; font-size: 1.05rem; line-height: 1.1; font-weight: 900; text-transform: uppercase; }
+h1 span { color: var(--orange); }
+h2 { margin: 0.2rem 0 0.5rem; font-size: 1.1rem; }
+.intro { margin: 0.4rem 0; font-size: 0.9rem; color: #cfccf5; }
+
+.stage { height: clamp(13rem, 42vh, 25rem); overflow: hidden; border: 3px solid var(--orange); border-radius: 1rem; box-shadow: 0 0.8rem 2.5rem rgba(0, 0, 0, 0.55); }
+.stage canvas { display: block; width: 100%; height: 100%; }
+.score { margin: 0.5rem 0; font-weight: 800; letter-spacing: 0.04em; }
+
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.message { font-size: 1.35rem; font-weight: 700; color: var(--blue); }
+button { font: inherit; font-weight: 700; cursor: pointer; border: 2px solid var(--orange); border-radius: 0.8rem; background: #fff; color: var(--ink); padding: 0.7rem; touch-action: manipulation; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.choices button { padding: 0.35rem 0.35rem 0.5rem; background: linear-gradient(#fff, #e4e2f6); box-shadow: 0 0.3rem 0 #b34700; transition: transform 0.1s, box-shadow 0.1s; }
+.choices button:active { transform: translateY(0.25rem); box-shadow: 0 0.05rem 0 #b34700; }
+.choices svg, .choices img { display: block; width: 100%; max-width: 4.6rem; aspect-ratio: 1; margin: 0 auto; }
+.hint { margin: 0.8rem 0 0; font-size: 0.8rem; color: #cfccf5; }
+.primary, .secondary { display: block; width: 100%; margin-top: 0.7rem; }
+.primary { background: var(--orange); color: #fff; }
+.secondary { background: transparent; color: #fff; }
+.link { margin-top: 0.4rem; border: 0; background: none; color: #cfccf5; text-decoration: underline; }
+.mute { flex: none; width: 2.6rem; height: 2.6rem; padding: 0; border-color: transparent; background: rgba(255, 255, 255, 0.12); }
+.picks { margin: 0.2rem 0; font-weight: 700; text-transform: capitalize; color: #cfccf5; }
+.message { margin: 0.4rem 0; font-size: 1.35rem; font-weight: 800; }
+.share-link { width: 100%; font: inherit; padding: 0.5rem; border-radius: 0.5rem; border: 2px solid var(--orange); }
 
-button { font: inherit; font-weight: 600; cursor: pointer; border: 2px solid var(--orange); border-radius: 0.8rem; background: #fff; color: var(--ink); padding: 0.75rem; }
-button svg { display: block; width: 100%; max-width: 4.5rem; margin: 0 auto 0.4rem; }
-.primary { margin-top: 1rem; width: 100%; background: var(--blue); border-color: var(--blue); color: #fff; }
+/* Match result: a card low on the screen, so the wall stays in view */
+#finale { width: calc(100% - 1.6rem); max-width: 26rem; margin: auto auto 0.8rem; padding: 1rem; border: 3px solid var(--orange); border-radius: 1rem; background: var(--paper); color: var(--ink); text-align: center; }
+#finale::backdrop { background: rgba(5, 3, 30, 0.25); }
+#finale .brand { display: block; width: 8rem; height: auto; margin: 0.6rem auto 0; }
+#finale .secondary { color: var(--blue); }
+.title-line { display: block; font-size: 1.35em; color: var(--orange); }
+#final-result { margin: 0; font-size: 1.35rem; line-height: 1.2; color: var(--blue); }
 
-/* Match result: a card over the dimmed game */
-#finale { width: calc(100% - 2rem); max-width: 22rem; margin: auto; padding: 1.5rem; border: 3px solid var(--orange); border-radius: 1rem; background: var(--paper); color: var(--ink); text-align: center; }
-#finale::backdrop { background: rgba(0, 0, 0, 0.6); }
-#finale .brand { margin: 1rem auto 0; }
-#play-again { margin-top: 0; }
-.title-line { display: block; }
-#final-result { margin: 0 0 1rem; font-size: 1.7rem; line-height: 1.2; }
-
-/* Round animation */
+/* Flat round animation, used when 3D is unavailable */
 .shuffle { position: relative; height: 11rem; }
 .shuffle svg { position: absolute; top: 50%; left: 50%; width: 4.5rem; height: 4.5rem; margin: -2.25rem; animation: tumble 0.7s linear infinite; }
 .shuffle svg:nth-child(2) { animation-delay: -0.233s; }
@@ -42,4 +59,4 @@ button svg { display: block; width: 100%; max-width: 4.5rem; margin: 0 auto 0.4r
 .decided .won { transform: scale(1.2); }
 .decided .lost { transform: scale(0.8) rotate(-12deg); opacity: 0.35; }
 @keyframes slide-in { from { transform: translateX(var(--from)); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .faceoff figure { animation: none; transition: none; } }
+@media (prefers-reduced-motion: reduce) { .faceoff figure { animation: none; transition: none; } .choices button { transition: none; } }

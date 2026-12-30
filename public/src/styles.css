@@ -1,21 +1,21 @@
-/* Placeholder colors until the client sends the brand ones. */
-:root { --ink: #222; --paper: #faf8f3; --accent: #1f5fa8; }
+/* Colors and font name taken from thepatchboys.com/greater-austin. */
+:root { --ink: #323232; --paper: #fff; --blue: #10069f; --orange: #ff6600; }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.4 system-ui, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.4 "Red Hat Display", system-ui, sans-serif; }
 main { max-width: 26rem; margin: 0 auto; padding: 1.5rem 1rem; text-align: center; }
-h1 { margin: 0.25rem 0; }
-h2 { font-size: 1.15rem; }
-.brand { margin: 0; color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+h1 { margin: 0.25rem 0; color: var(--blue); }
+h2 { font-size: 1.15rem; color: var(--blue); }
+.brand { display: block; width: 11rem; height: auto; margin: 0 auto 0.5rem; }
 .score { font-weight: 700; }
 .choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
-.message { font-size: 1.35rem; font-weight: 700; }
+.message { font-size: 1.35rem; font-weight: 700; color: var(--blue); }
 
-button { font: inherit; font-weight: 600; cursor: pointer; border: 2px solid var(--accent); border-radius: 0.8rem; background: #fff; color: var(--ink); padding: 0.75rem; }
+button { font: inherit; font-weight: 600; cursor: pointer; border: 2px solid var(--orange); border-radius: 0.8rem; background: #fff; color: var(--ink); padding: 0.75rem; }
 button svg { display: block; width: 100%; max-width: 4.5rem; margin: 0 auto 0.4rem; }
-#continue { margin-top: 1rem; width: 100%; background: var(--accent); color: #fff; }
+#continue { margin-top: 1rem; width: 100%; background: var(--blue); border-color: var(--blue); color: #fff; }
 
 /* Round animation */
 .shuffle { position: relative; height: 11rem; }

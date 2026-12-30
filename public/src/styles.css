@@ -15,7 +15,15 @@ h2 { font-size: 1.15rem; color: var(--blue); }
 
 button { font: inherit; font-weight: 600; cursor: pointer; border: 2px solid var(--orange); border-radius: 0.8rem; background: #fff; color: var(--ink); padding: 0.75rem; }
 button svg { display: block; width: 100%; max-width: 4.5rem; margin: 0 auto 0.4rem; }
-#continue { margin-top: 1rem; width: 100%; background: var(--blue); border-color: var(--blue); color: #fff; }
+.primary { margin-top: 1rem; width: 100%; background: var(--blue); border-color: var(--blue); color: #fff; }
+
+/* Match result: a card over the dimmed game */
+#finale { width: calc(100% - 2rem); max-width: 22rem; margin: auto; padding: 1.5rem; border: 3px solid var(--orange); border-radius: 1rem; background: var(--paper); color: var(--ink); text-align: center; }
+#finale::backdrop { background: rgba(0, 0, 0, 0.6); }
+#finale .brand { margin: 1rem auto 0; }
+#play-again { margin-top: 0; }
+.title-line { display: block; }
+#final-result { margin: 0 0 1rem; font-size: 1.7rem; line-height: 1.2; }
 
 /* Round animation */
 .shuffle { position: relative; height: 11rem; }

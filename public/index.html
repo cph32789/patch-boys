@@ -53,15 +53,18 @@
       <div id="result" aria-live="assertive">
         <div id="result-body" hidden>
           <p class="message" id="message"></p>
-          <div id="finale" hidden>
-            <h2 id="final-result"></h2>
-            <p>Thank you for choosing The Patch Boys!</p>
-          </div>
-          <button type="button" id="continue"></button>
+          <button type="button" class="primary" id="continue"></button>
         </div>
       </div>
     </section>
   </main>
+  <dialog id="finale" aria-labelledby="final-result">
+    <div class="finale-body">
+      <h2 id="final-result"></h2>
+      <button type="button" class="primary" id="play-again">Play again</button>
+      <img class="brand" src="assets/logo.png" alt="The Patch Boys" width="482" height="223">
+    </div>
+  </dialog>
   <script src="src/rules.js"></script>
   <script src="src/reveal.js"></script>
   <script src="src/ui.js"></script>

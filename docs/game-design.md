@@ -22,7 +22,7 @@ Best of 3: the first to two round wins takes the match.
 After a pick, the three tools tumble together, then the two picks face off; the winner grows and the loser fades.
 Then each round shows who won, why, and the running score, then waits for "Next round".
 The match ends with "You won best of 3! You're an official Patch Boy!" or "Your Opponent won best of 3... Play again to see if you can become a Patch Boy!",
-from The Patch Boys and "Play again".
+on a card over the dimmed game, with "Play again" below it and the logo at the bottom.
 
 ## Approaches
 - Plain web page (chosen): nothing to install, small and quick to load.

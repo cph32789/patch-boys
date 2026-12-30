@@ -22,13 +22,24 @@
 
     showScore();
     el('message').textContent = round.message;
-    el('finale').hidden = !winner;
-    el('final-result').textContent = winner === 'you'
-      ? "You won best of 3! You're an official Patch Boy!"
-      : 'Your Opponent won best of 3... Play again to see if you can become a Patch Boy!';
-    el('continue').textContent = winner ? 'Play again' : round.result === 'tie' ? 'Go again' : 'Next round';
+    el('continue').hidden = Boolean(winner);
+    el('continue').textContent = round.result === 'tie' ? 'Go again' : 'Next round';
     el('result-body').hidden = false;
-    el('continue').focus();
+    if (winner) showFinale(winner);
+    else el('continue').focus();
+  }
+
+  // Dims the game behind a card once the match is decided.
+  function showFinale(winner) {
+    const lead = winner === 'you'
+      ? "You won best of 3! You're an official "
+      : 'Your Opponent won best of 3... Play again to see if you can become a ';
+    const title = document.createElement('span');
+    title.className = 'title-line';
+    title.textContent = 'Patch Boy!';
+    // Both endings finish on "Patch Boy!", which gets its own line.
+    el('final-result').replaceChildren(lead, title);
+    el('finale').showModal();
   }
 
   function next() {
@@ -42,5 +53,8 @@
     button.addEventListener('click', () => play(button.dataset.choice));
   });
   el('continue').addEventListener('click', next);
+  el('play-again').addEventListener('click', () => el('finale').close());
+  // Also runs if the overlay is dismissed with the Escape key.
+  el('finale').addEventListener('close', next);
   showScore();
 })();

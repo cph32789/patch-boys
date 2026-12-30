@@ -21,7 +21,8 @@ Same pick: "You both picked mud. Go again!" (tape, sponge likewise). The round d
 Best of 3: the first to two round wins takes the match.
 After a pick, the three tools tumble together, then the two picks face off; the winner grows and the loser fades.
 Then each round shows who won, why, and the running score, then waits for "Next round".
-The match ends with the result, a thank-you from The Patch Boys and "Play again".
+The match ends with "You won best of 3! You're an official Patch Boy!" or "Opponent won best of 3!",
+from The Patch Boys and "Play again".
 
 ## Approaches
 - Plain web page (chosen): nothing to install, small and quick to load.
